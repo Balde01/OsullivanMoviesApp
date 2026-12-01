@@ -1,0 +1,15 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+[*] --> Pret
+Pret --> QuestionAffichee : démarrer quiz / index = 1, score = 0
+QuestionAffichee --> ReponseValidee : choisir une réponse
+ReponseValidee --> QuestionAffichee : question suivante [index < 5] / index++
+ReponseValidee --> Termine : suivant [index = 5]
+Termine --> Pret : rejouer
+Termine --> [*] : quitter
+note right of QuestionAffichee
+  3 propositions,
+  1 seule correcte.
+end note
+@enduml

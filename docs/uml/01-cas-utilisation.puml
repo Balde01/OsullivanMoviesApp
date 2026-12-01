@@ -1,0 +1,45 @@
+@startuml
+title OsullivanMoviesApp - Cas d'utilisation
+
+left to right direction
+
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam actorStyle stickman
+skinparam nodesep 50
+skinparam ranksep 70
+skinparam packageStyle rectangle
+
+
+scale max 1000 width
+
+actor "Utilisateur" as U
+actor "TMDB" as API
+
+rectangle "OsullivanMoviesApp" {
+    usecase "S'inscrire" as UC1
+    usecase "Se connecter" as UC2
+    usecase "Consulter les\nfilms populaires" as UC3
+    usecase "Voir les détails\nd'un film" as UC4
+    usecase "Jouer au quiz" as UC5
+    usecase "Contacter le\ndéveloppeur" as UC6
+    usecase "Appeler" as UC7
+    usecase "Envoyer un\nmessage" as UC8
+    usecase "Voir la\nlocalisation" as UC9
+}
+
+U -- UC1
+U -- UC2
+U -- UC3
+U -- UC4
+U -- UC5
+U -- UC6
+
+UC4 ..> UC3 : <<extend>>
+UC7 ..> UC6 : <<extend>>
+UC8 ..> UC6 : <<extend>>
+UC9 ..> UC6 : <<extend>>
+
+API -- UC3
+API -- UC4
+@enduml

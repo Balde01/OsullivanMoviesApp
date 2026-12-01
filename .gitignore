@@ -1,0 +1,41 @@
+
+# Android Studio / IntelliJ
+*.iml
+.gradle/
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+local.properties
+
+# Build
+/build/
+/app/build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+
+# Documents administratifs
+*.doc
+*.docx
+*.pdf
+*.zip

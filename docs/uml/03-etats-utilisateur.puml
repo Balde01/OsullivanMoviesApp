@@ -1,0 +1,26 @@
+
+@startuml
+title OsullivanMoviesApp - États de l'utilisateur
+
+left to right direction
+
+skinparam shadowing false
+
+
+
+
+[*] --> NonInscrit
+
+state "Non inscrit" as NonInscrit
+state "Déconnecté" as Deconnecte
+state "Connecté" as Connecte
+
+NonInscrit --> Deconnecte : inscription réussie
+NonInscrit --> NonInscrit : inscription échouée
+
+Deconnecte --> Connecte : connexion réussie
+Deconnecte --> Deconnecte : identifiants incorrects
+
+Connecte --> Deconnecte : déconnexion
+
+@enduml

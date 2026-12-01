@@ -1,0 +1,66 @@
+
+@startuml
+title OsullivanMoviesApp - Diagramme de classes métier
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+top to bottom direction
+
+class Utilisateur {
+    - id : int
+    - nomUtilisateur : String
+    - motDePasseHash : String
+    + verifierMotDePasse(motDePasse : String) : boolean
+}
+
+class Film {
+    - id : int
+    - titre : String
+    - synopsis : String
+    - cheminAffiche : String
+    - note : double
+}
+
+class Quiz {
+    - questions : List<Question>
+    - score : int
+    - indexCourant : int
+    + demarrer() : void
+    + repondre(indexChoix : int) : boolean
+    + questionSuivante() : boolean
+    + estTermine() : boolean
+    + getScore() : int
+}
+
+class Question {
+    - enonce : String
+    - choix : List<String>
+    - indexBonneReponse : int
+    + estCorrecte(indexChoix : int) : boolean
+}
+
+class Developpeur {
+    - nom : String
+    - telephone : String
+    - contact : String
+    - adresse : String
+    - latitude : double
+    - longitude : double
+}
+
+Utilisateur "1" -- "0..*" Quiz : participe à
+Quiz "1" *-- "5" Question : contient
+Question "0..*" --> "0..1" Film : concerne
+
+note right of Question
+Chaque question possède
+exactement 3 choix.
+Un seul choix est correct.
+end note
+
+note bottom of Developpeur
+Informations affichées
+sur l'écran Contact.
+end note
+
+@enduml

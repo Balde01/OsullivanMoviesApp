@@ -1,0 +1,20 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+start
+:Ouvrir le quiz;
+:Initialiser score à 0 et compteur à 1;
+while (Reste-t-il une question ?) is (oui)
+  :Afficher la question et ses 3 choix;
+  :L'utilisateur choisit une réponse;
+  if (Réponse correcte ?) then (oui)
+    :Ajouter 1 au score;
+  else (non)
+    :Ne pas modifier le score;
+  endif
+  :Valider la réponse;
+  :Passer à la question suivante;
+endwhile (non)
+:Afficher le résultat sur 5;
+stop
+@enduml
