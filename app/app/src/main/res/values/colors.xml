@@ -1,0 +1,8 @@
+<resources>
+    <color name="primary">#091425</color>
+    <color name="secondary">#122239</color>
+    <color name="accent">#17C7B4</color>
+    <color name="gold">#FFC247</color>
+    <color name="text_primary">#F5F7FA</color>
+    <color name="text_secondary">#9DB0C1</color>
+</resources>

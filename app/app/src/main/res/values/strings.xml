@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">OsullivanMoviesApp</string>
+    <string name="login_title">Bienvenue</string>
+    <string name="username_hint">Nom d\'utilisateur</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="login_button">Se connecter</string>
+    <string name="register_button">Créer un compte</string>
+    <string name="username_placeholder">Votre identifiant</string>
+    <string name="password_placeholder">Votre mot de passe</string>
+
+    <!--FILMS ACTIVITY-->
+    <string name="films_title">Films populaires</string>
+    <string name="films_secondary_title">Découvrez les films du moment.</string>
+    <string name="films_empty">Aucun film disponible.</string>
+    <string name="previous_page">Page précédente</string>
+    <string name="next_page">Page suivante</string>
+    <string name="page_one">Page 1</string>
+    <string name="view_details">Voir les détails</string>
+
+    <string name="back_to_films">Retour aux films</string>
+    <string name="film_poster">Affiche du film</string>
+    <string name="synopsis_title">Synopsis</string>
+
+    <!--    QUIZ-->
+    <string name="quiz_title">Quiz cinéma</string>
+    <string name="quiz_description">Testez vos connaissances sur les films.</string>
+    <string name="quiz_initial_progress">Question 1 sur 5</string>
+    <string name="quiz_initial_percentage">20 %</string>
+    <string name="quiz_select_answer">Sélectionnez une réponse</string>
+    <string name="next_question">Question suivante</string>
+    <string name="quiz_result">Voir le résultat</string>
+
+    <!--     CONTACT-->
+    <string name="back_to_menu">Retour au menu</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_description">Une question ? Contactez le développeur de l\'application.</string>
+    <string name="developer_name_placeholder">Nom du développeur</string>
+    <string name="developer_role">Développeur Android</string>
+    <string name="phone_label">Téléphone</string>
+    <string name="developer_phone_placeholder">Numéro du développeur</string>
+    <string name="address_label">Localisation</string>
+    <string name="developer_address_placeholder">Adresse du développeur</string>
+    <string name="call_developer">Appeler</string>
+    <string name="send_message">Envoyer un message</string>
+    <string name="view_location">Voir sur la carte</string>
+    <string name="gps_label">Localisation GPS</string>
+    <string name="developer_gps_placeholder">Coordonnées du développeur</string>
+    <!--     REGISTER-->
+    <string name="back_to_login">Retour à la connexion</string>
+    <string name="register_title">Créer un compte</string>
+    <string name="register_description">Inscrivez-vous pour découvrir les films populaires.</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="confirm_password_hint">Confirmez votre mot de passe</string>
+    <string name="create_account">Créer mon compte</string>
+
+
+    <!--    MAIN-->
+    <string name="menu_description">Que souhaitez-vous faire aujourd\'hui ?</string>
+    <string name="menu_films">Consulter les films</string>
+    <string name="menu_films_description">Découvrez les films populaires du moment.</string>
+    <string name="menu_quiz">Jouer au quiz</string>
+    <string name="menu_quiz_description">Testez vos connaissances sur le cinéma.</string>
+    <string name="menu_contact">Contacter le développeur</string>
+    <string name="menu_contact_description">Appel, message et localisation.</string>
+
+    <!--    QUIZ RESULT-->
+    <string name="quiz_trophy">Trophée du quiz</string>
+    <string name="quiz_result_title">Résultat du quiz</string>
+    <string name="quiz_result_description">Voici ton score sur les cinq questions.</string>
+    <string name="quiz_score_label">Ton score</string>
+    <string name="quiz_score_default">0 / 5</string>
+    <string name="quiz_result_message">Quiz terminé !</string>
+    <string name="quiz_result_advice">Merci d\'avoir participé. Tu peux rejouer pour améliorer ton score.</string>
+    <string name="replay_quiz">Rejouer au quiz</string>
+
+
+
+</resources>
