@@ -5,4 +5,15 @@
     <color name="gold">#FFC247</color>
     <color name="text_primary">#F5F7FA</color>
     <color name="text_secondary">#9DB0C1</color>
+    <color name="error_background">#302630</color>
+    <color name="error_border">#70404C</color>
+    <color name="error_icon">#FB7185</color>
+    <color name="error_title">#FDA4AF</color>
+    <color name="error_message">#E3B6BE</color>
+    <color name="validation_success">#4ADE80</color>
+    <color name="validation_pending">#94A3B8</color>
+    <color name="validation_error">#FB7185</color>
+    <color name="button_disabled">#334155</color>
+    <color name="button_text_disabled">#94A3B8</color>
+
 </resources>

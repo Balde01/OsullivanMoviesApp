@@ -3,7 +3,7 @@ package com.example.osullivanmoviesapp.Model;
 import java.util.Objects;
 
 public class Utilisateur {
-    private Integer id;
+    private Long id;
     private final String nomUtilisateur;
     private final String motDePasseHash;
 
@@ -12,7 +12,7 @@ public class Utilisateur {
         this.motDePasseHash = Objects.requireNonNull(motDePasseHash);
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
@@ -20,17 +20,13 @@ public class Utilisateur {
         return motDePasseHash;
     }
 
-    public void setId(int id) {
-        if (this.id != null)
-            throw new IllegalStateException("L'utilisateur a déjà un ID");
-        if (id<=0)
-            throw new IllegalArgumentException("ID invalide");
+    public void setId(long id) {
+        if (this.id != null) throw new IllegalStateException("L'utilisateur a déjà un ID");
+        if (id <= 0) throw new IllegalArgumentException("ID invalide");
         this.id = id;
     }
 
     public String getNomUtilisateur() {
         return nomUtilisateur;
     }
-
-
 }

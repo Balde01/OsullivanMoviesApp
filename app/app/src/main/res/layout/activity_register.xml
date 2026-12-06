@@ -37,6 +37,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
             android:gravity="center_vertical"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
@@ -72,6 +74,19 @@
                 android:singleLine="true" />
 
             <TextView
+
+                android:id="@+id/usernameValidation"
+
+                style="@style/RegisterValidationText"
+
+                android:visibility="gone"
+
+                tools:text="@string/register_username_valid"
+
+                tools:visibility="visible" />
+
+
+            <TextView
                 style="@style/AppText.Secondary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -90,6 +105,58 @@
                 android:imeOptions="actionNext"
                 android:inputType="textPassword"
                 android:singleLine="true" />
+
+            <LinearLayout
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginBottom="16dp"
+
+                android:orientation="vertical">
+
+                <TextView
+
+                    android:id="@+id/ruleLength"
+
+                    style="@style/RegisterValidationText"
+
+                    android:drawableStart="@drawable/ic_validation_pending"
+
+                    android:text="@string/password_rule_length" />
+
+                <TextView
+
+                    android:id="@+id/ruleLetter"
+
+                    style="@style/RegisterValidationText"
+
+                    android:drawableStart="@drawable/ic_validation_pending"
+
+                    android:text="@string/password_rule_letter" />
+
+                <TextView
+
+                    android:id="@+id/ruleDigit"
+
+                    style="@style/RegisterValidationText"
+
+                    android:drawableStart="@drawable/ic_validation_pending"
+
+                    android:text="@string/password_rule_digit" />
+
+                <TextView
+
+                    android:id="@+id/ruleSpecial"
+
+                    style="@style/RegisterValidationText"
+
+                    android:drawableStart="@drawable/ic_validation_pending"
+
+                    android:text="@string/password_rule_special" />
+            </LinearLayout>
+
 
             <TextView
                 style="@style/AppText.Secondary"
@@ -111,17 +178,85 @@
                 android:inputType="textPassword"
                 android:singleLine="true" />
 
+            <TextView
+
+                android:id="@+id/confirmPasswordValidation"
+
+                style="@style/RegisterValidationText"
+
+                android:visibility="gone"
+
+                tools:text="@string/password_mismatch"
+
+                tools:visibility="visible" />
+
+            <LinearLayout
+
+                android:id="@+id/registerErrorContainer"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+
+                android:layout_marginTop="12dp"
+
+                android:background="@drawable/bg_error"
+
+                android:orientation="vertical"
+
+                android:padding="12dp"
+
+                android:visibility="gone">
+
+                <TextView
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:drawableStart="@drawable/ic_error"
+
+                    android:drawablePadding="8dp"
+
+                    android:drawableTint="@color/error_icon"
+
+                    android:text="@string/register_error_title"
+
+                    android:textColor="@color/error_title"
+
+                    android:textSize="14sp"
+
+                    android:textStyle="bold" />
+
+                <TextView
+
+                    android:id="@+id/registerErrorTextView"
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="4dp"
+
+                    android:accessibilityLiveRegion="polite"
+
+                    android:textColor="@color/error_message"
+
+                    android:textSize="13sp" />
+            </LinearLayout>
+
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRegister"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="24dp"
+                android:enabled="true"
                 android:text="@string/create_account"
                 android:textAllCaps="false"
-                android:textColor="@color/primary"
+                android:textColor="@color/button_text"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/accent"
+                app:backgroundTint="@color/button_background"
                 app:cornerRadius="12dp" />
 
         </LinearLayout>

@@ -8,6 +8,7 @@
     android:fillViewport="true"
     tools:context=".View.LoginActivity">
 
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,6 +16,7 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="24dp"
         android:paddingVertical="16dp">
+
 
         <!-- Titre -->
         <TextView
@@ -73,17 +75,93 @@
             android:imeOptions="actionDone"
             android:singleLine="true" />
 
+        <LinearLayout
+
+            android:id="@+id/loginErrorContainer"
+
+            android:layout_width="match_parent"
+
+            android:layout_height="wrap_content"
+
+            android:layout_marginTop="12dp"
+
+            android:orientation="horizontal"
+
+            android:background="@drawable/bg_error"
+
+            android:padding="12dp"
+
+            android:visibility="gone"
+
+            tools:visibility="visible">
+            <ImageView
+
+                android:layout_width="22dp"
+
+                android:layout_height="22dp"
+
+                android:layout_marginEnd="12dp"
+
+                android:src="@drawable/ic_error"
+
+                android:contentDescription="@null"
+
+                app:tint="@color/error_icon" />
+            <LinearLayout
+
+                android:layout_width="0dp"
+
+                android:layout_height="wrap_content"
+
+                android:layout_weight="1"
+
+                android:orientation="vertical">
+                <TextView
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:text="@string/login_error_title"
+
+                    android:textColor="@color/error_title"
+
+                    android:textStyle="bold"
+
+                    android:textSize="14sp" />
+                <TextView
+
+                    android:id="@+id/loginErrorTextView"
+
+                    android:layout_width="match_parent"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginTop="4dp"
+
+                    android:textColor="@color/error_message"
+
+                    android:textSize="13sp"
+
+                    android:accessibilityLiveRegion="polite"
+
+                    tools:text="@string/login_error_credentials" />
+            </LinearLayout>
+        </LinearLayout>
+
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="24dp"
+            android:focusableInTouchMode="true"
             android:text="@string/login_button"
             android:textAllCaps="false"
-            android:textColor="@color/primary"
+            android:textColor="@color/button_text"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/accent"
+            app:backgroundTint="@color/button_background"
             app:cornerRadius="12dp" />
 
         <com.google.android.material.button.MaterialButton

@@ -7,6 +7,10 @@
     <string name="register_button">Créer un compte</string>
     <string name="username_placeholder">Votre identifiant</string>
     <string name="password_placeholder">Votre mot de passe</string>
+    <string name="login_error_title">Connexion impossible</string>
+    <string name="login_error_credentials">Nom d\'utilisateur ou mot de passe incorrect.</string>
+    <string name="login_error_technical">Une erreur est survenue. Veuillez réessayer.</string>
+
 
     <!--FILMS ACTIVITY-->
     <string name="films_title">Films populaires</string>
@@ -52,6 +56,16 @@
     <string name="confirm_password">Confirmer le mot de passe</string>
     <string name="confirm_password_hint">Confirmez votre mot de passe</string>
     <string name="create_account">Créer mon compte</string>
+    <string name="register_username_valid">✓ Nom d\'utilisateur valide</string>
+    <string name="register_username_invalid">4 à 20 caractères, commencer par une majuscule</string>
+    <string name="password_rule_length">8 caractères minimum</string>
+    <string name="password_rule_letter">Au moins une lettre</string>
+    <string name="password_rule_digit">Au moins un chiffre</string>
+    <string name="password_rule_special">Au moins un caractère spécial autorisé</string>
+    <string name="password_match">✓ Les mots de passe correspondent</string>
+    <string name="password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="register_error_title">Inscription impossible</string>
+    <string name="register_error_technical">Une erreur est survenue. Veuillez réessayer.</string>
 
 
     <!--    MAIN-->
