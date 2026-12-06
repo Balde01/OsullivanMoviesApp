@@ -39,3 +39,5 @@ keystore.properties
 *.docx
 *.pdf
 *.zip
+
+**/.idea/
