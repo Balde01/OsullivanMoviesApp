@@ -8,6 +8,7 @@
     android:background="@color/primary"
     tools:context=".View.QuizActivity">
 
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         style="@style/Widget.Material3.Button.TextButton"
@@ -25,15 +26,50 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+
+    <include
+
+        android:id="@+id/profileHeader"
+
+        layout="@layout/layout_user_profile"
+
+        android:layout_width="0dp"
+
+        android:layout_height="wrap_content"
+
+        android:layout_marginEnd="16dp"
+
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+
+        app:layout_constraintEnd_toEndOf="parent"
+
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+
+        app:layout_constraintBottom_toBottomOf="@id/btnBack" />
+    <androidx.constraintlayout.widget.Barrier
+
+        android:id="@+id/headerBarrier"
+
+        android:layout_width="wrap_content"
+
+        android:layout_height="wrap_content"
+
+        app:barrierDirection="bottom"
+
+        app:constraint_referenced_ids="btnBack,profileHeader" />
+
+
+
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        app:layout_constraintTop_toBottomOf="@id/headerBarrier"
         app:layout_constraintBottom_toTopOf="@id/btnNextQuestion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -41,6 +77,7 @@
             android:paddingHorizontal="24dp"
             android:paddingTop="16dp"
             android:paddingBottom="24dp">
+
 
             <TextView
                 android:id="@+id/tvQuizTitle"

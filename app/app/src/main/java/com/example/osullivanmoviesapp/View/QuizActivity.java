@@ -1,10 +1,9 @@
 package com.example.osullivanmoviesapp.View;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
-
+import androidx.appcompat.app.AppCompatActivity;
 import com.example.osullivanmoviesapp.R;
+import com.example.osullivanmoviesapp.Util.ProfileHeader;
 
 public class QuizActivity extends AppCompatActivity {
 
@@ -12,5 +11,6 @@ public class QuizActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quiz);
+        ProfileHeader.bind(this);
     }
 }
