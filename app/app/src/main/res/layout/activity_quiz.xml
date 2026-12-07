@@ -6,16 +6,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primary"
+    android:focusableInTouchMode="true"
     tools:context=".View.QuizActivity">
-
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
         android:text="@string/back_to_menu"
         android:textAllCaps="false"
         android:textColor="@color/text_primary"
@@ -26,142 +26,129 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-
     <include
-
         android:id="@+id/profileHeader"
-
         layout="@layout/layout_user_profile"
-
         android:layout_width="0dp"
-
         android:layout_height="wrap_content"
-
-        android:layout_marginEnd="16dp"
-
+        android:layout_marginEnd="8dp"
         app:layout_constraintStart_toEndOf="@id/btnBack"
-
         app:layout_constraintEnd_toEndOf="parent"
-
         app:layout_constraintTop_toTopOf="@id/btnBack"
-
         app:layout_constraintBottom_toBottomOf="@id/btnBack" />
+
     <androidx.constraintlayout.widget.Barrier
-
         android:id="@+id/headerBarrier"
-
         android:layout_width="wrap_content"
-
         android:layout_height="wrap_content"
-
         app:barrierDirection="bottom"
-
         app:constraint_referenced_ids="btnBack,profileHeader" />
 
+    <TextView
+        android:id="@+id/tvQuizTitle"
+        style="@style/AppTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/quiz_title"
+        android:textSize="22sp"
+        app:layout_constraintTop_toBottomOf="@id/headerBarrier"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <TextView
+        android:id="@+id/tvQuizSubtitle"
+        style="@style/AppText.Secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/quiz_description"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/tvQuizTitle"
+        app:layout_constraintStart_toStartOf="@id/tvQuizTitle"
+        app:layout_constraintEnd_toEndOf="@id/tvQuizTitle" />
+
+    <TextView
+        android:id="@+id/tvQuizProgress"
+        style="@style/AppText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/quiz_initial_progress"
+        android:textSize="13sp"
+        app:layout_constraintTop_toBottomOf="@id/tvQuizSubtitle"
+        app:layout_constraintStart_toStartOf="@id/tvQuizTitle" />
+
+    <TextView
+        android:id="@+id/tvQuizPercentage"
+        style="@style/AppText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/quiz_initial_percentage"
+        android:textColor="@color/accent"
+        android:textSize="13sp"
+        app:layout_constraintBaseline_toBaselineOf="@id/tvQuizProgress"
+        app:layout_constraintEnd_toEndOf="@id/tvQuizTitle" />
+
+    <ProgressBar
+        android:id="@+id/progressQuiz"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="6dp"
+        android:max="5"
+        android:progress="1"
+        android:progressTint="@color/accent"
+        android:progressBackgroundTint="@color/secondary"
+        app:layout_constraintTop_toBottomOf="@id/tvQuizProgress"
+        app:layout_constraintStart_toStartOf="@id/tvQuizTitle"
+        app:layout_constraintEnd_toEndOf="@id/tvQuizTitle" />
 
     <ScrollView
+        android:id="@+id/scrollQuiz"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="6dp"
+        android:fillViewport="false"
+        android:scrollbars="none"
         android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/headerBarrier"
+        app:layout_constraintTop_toBottomOf="@id/progressQuiz"
         app:layout_constraintBottom_toTopOf="@id/btnNextQuestion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="24dp">
-
-
-            <TextView
-                android:id="@+id/tvQuizTitle"
-                style="@style/AppTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/quiz_title"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <TextView
-                android:id="@+id/tvQuizSubtitle"
-                style="@style/AppText.Secondary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/quiz_description"
-                app:layout_constraintTop_toBottomOf="@id/tvQuizTitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <TextView
-                android:id="@+id/tvQuizProgress"
-                style="@style/AppText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/quiz_initial_progress"
-                app:layout_constraintTop_toBottomOf="@id/tvQuizSubtitle"
-                app:layout_constraintStart_toStartOf="parent" />
-
-            <TextView
-                android:id="@+id/tvQuizPercentage"
-                style="@style/AppText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/quiz_initial_percentage"
-                android:textColor="@color/accent"
-                app:layout_constraintBaseline_toBaselineOf="@id/tvQuizProgress"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <ProgressBar
-                android:id="@+id/progressQuiz"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="0dp"
-                android:layout_height="6dp"
-                android:layout_marginTop="12dp"
-                android:max="5"
-                android:progress="1"
-                android:progressTint="@color/accent"
-                android:progressBackgroundTint="@color/secondary"
-                app:layout_constraintTop_toBottomOf="@id/tvQuizProgress"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-
+            android:paddingHorizontal="16dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <TextView
                 android:id="@+id/tvQuizQuestion"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minHeight="100dp"
-                android:layout_marginTop="24dp"
+                android:minHeight="64dp"
                 android:background="@drawable/bg_edittext"
                 android:fontFamily="@font/montserrat_semibold"
                 android:gravity="center_vertical"
-                android:padding="20dp"
+                android:padding="12dp"
                 android:textColor="@color/text_primary"
-                android:textSize="19sp"
-                app:layout_constraintTop_toBottomOf="@id/progressQuiz"
+                android:textSize="16sp"
+                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 tools:text="Qui a réalisé le film Interstellar ?" />
-
-
 
             <TextView
                 android:id="@+id/tvAnswerInstruction"
                 style="@style/AppText.Secondary"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="8dp"
                 android:text="@string/quiz_select_answer"
+                android:textSize="13sp"
                 app:layout_constraintTop_toBottomOf="@id/tvQuizQuestion"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
@@ -171,11 +158,13 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
-                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:layout_marginTop="4dp"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/secondary"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/text_secondary"
@@ -190,11 +179,13 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
-                android:layout_marginTop="10dp"
+                android:minHeight="48dp"
+                android:layout_marginTop="4dp"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/secondary"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/text_secondary"
@@ -209,11 +200,13 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
-                android:layout_marginTop="10dp"
+                android:minHeight="48dp"
+                android:layout_marginTop="4dp"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/secondary"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/text_secondary"
@@ -228,11 +221,13 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:minHeight="52dp"
-                android:layout_marginTop="10dp"
+                android:minHeight="48dp"
+                android:layout_marginTop="4dp"
+                android:insetTop="2dp"
+                android:insetBottom="2dp"
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 app:backgroundTint="@color/secondary"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/text_secondary"
@@ -240,7 +235,6 @@
                 app:layout_constraintTop_toBottomOf="@id/btnAnswer3"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
                 tools:text="Denis Villeneuve" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -250,19 +244,19 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnNextQuestion"
         android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="16dp"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
         android:enabled="false"
-        android:text="@string/next_question"
+        android:text="@string/quiz_validate_answer"
         android:textAllCaps="false"
         android:textColor="@color/primary"
-        android:textSize="16sp"
+        android:textSize="14sp"
         android:textStyle="bold"
-        app:backgroundTint="@color/accent"
+        app:backgroundTint="@color/button_background"
         app:cornerRadius="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

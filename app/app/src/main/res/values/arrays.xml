@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="quiz_questions">
+        <item>Qui a réalisé Interstellar ?</item>
+        <item>Dans quelle saga retrouve-t-on Jack Sparrow ?</item>
+        <item>Quel est le véritable nom de Batman ?</item>
+        <item>Quel film se déroule sur Pandora ?</item>
+        <item>Qui a réalisé Titanic ?</item>
+        <item>Quel acteur incarne Iron Man dans le MCU ?</item>
+        <item>Dans quel film retrouve-t-on Simba ?</item>
+        <item>Qui a réalisé Inception ?</item>
+        <item>Quel acteur incarne Harry Potter ?</item>
+        <item>Quelle pilule Neo choisit-il dans Matrix ?</item>
+        <item>Quel personnage est le père de Luke Skywalker ?</item>
+        <item>Qui a réalisé Jurassic Park en 1993 ?</item>
+        <item>Dans quel film retrouve-t-on Elsa et Anna ?</item>
+        <item>Quel acteur incarne John Wick ?</item>
+        <item>Comment se nomme le royaume de Black Panther ?</item>
+        <item>Quel acteur incarne Maximus dans Gladiator ?</item>
+        <item>Qui a réalisé Dune en 2021 ?</item>
+        <item>Quel est le nom du clown dans Ça ?</item>
+        <item>Dans quel film retrouve-t-on Buzz l\'Éclair et Woody ?</item>
+        <item>Quel acteur incarne le Joker dans The Dark Knight ?</item>
+        <item>Quel est le véritable nom de Spider-Man dans les films de Sam Raimi ?</item>
+        <item>Quel réalisateur a signé Pulp Fiction ?</item>
+        <item>Comment se nomme le poisson que recherche Marin ?</item>
+        <item>Quel acteur incarne Wolverine dans la saga X-Men originale ?</item>
+        <item>Quel objet doit être détruit dans Le Seigneur des anneaux ?</item>
+        <item>Qui a réalisé Oppenheimer ?</item>
+        <item>Quel animal est Po dans Kung Fu Panda ?</item>
+        <item>Dans quelle saga retrouve-t-on Ethan Hunt ?</item>
+        <item>Quel acteur incarne Forrest Gump ?</item>
+        <item>Comment se nomme le robot protagoniste de WALL-E ?</item>
+    </string-array>
+
+    <string-array name="quiz_answers_1">
+        <item>Steven Spielberg</item>
+        <item>Christopher Nolan</item>
+        <item>James Cameron</item>
+        <item>Denis Villeneuve</item>
+    </string-array>
+
+    <string-array name="quiz_answers_2">
+        <item>Avatar</item>
+        <item>Gladiator</item>
+        <item>Pirates des Caraïbes</item>
+        <item>Titanic</item>
+    </string-array>
+
+    <string-array name="quiz_answers_3">
+        <item>Bruce Wayne</item>
+        <item>Clark Kent</item>
+        <item>Peter Parker</item>
+        <item>Tony Stark</item>
+    </string-array>
+
+    <string-array name="quiz_answers_4">
+        <item>Dune</item>
+        <item>Inception</item>
+        <item>Interstellar</item>
+        <item>Avatar</item>
+    </string-array>
+
+    <string-array name="quiz_answers_5">
+        <item>Ridley Scott</item>
+        <item>James Cameron</item>
+        <item>Christopher Nolan</item>
+        <item>Peter Jackson</item>
+    </string-array>
+
+    <string-array name="quiz_answers_6">
+        <item>Chris Evans</item>
+        <item>Chris Hemsworth</item>
+        <item>Robert Downey Jr.</item>
+        <item>Mark Ruffalo</item>
+    </string-array>
+
+    <string-array name="quiz_answers_7">
+        <item>Le Roi lion</item>
+        <item>Madagascar</item>
+        <item>Shrek</item>
+        <item>Kung Fu Panda</item>
+    </string-array>
+
+    <string-array name="quiz_answers_8">
+        <item>Martin Scorsese</item>
+        <item>Christopher Nolan</item>
+        <item>Quentin Tarantino</item>
+        <item>David Fincher</item>
+    </string-array>
+
+    <string-array name="quiz_answers_9">
+        <item>Tom Holland</item>
+        <item>Rupert Grint</item>
+        <item>Elijah Wood</item>
+        <item>Daniel Radcliffe</item>
+    </string-array>
+
+    <string-array name="quiz_answers_10">
+        <item>La pilule bleue</item>
+        <item>La pilule verte</item>
+        <item>La pilule rouge</item>
+        <item>La pilule blanche</item>
+    </string-array>
+
+    <string-array name="quiz_answers_11">
+        <item>Obi-Wan Kenobi</item>
+        <item>Dark Vador</item>
+        <item>Han Solo</item>
+        <item>Yoda</item>
+    </string-array>
+
+    <string-array name="quiz_answers_12">
+        <item>Steven Spielberg</item>
+        <item>James Cameron</item>
+        <item>George Lucas</item>
+        <item>Peter Jackson</item>
+    </string-array>
+
+    <string-array name="quiz_answers_13">
+        <item>Raiponce</item>
+        <item>Vaiana</item>
+        <item>La Reine des neiges</item>
+        <item>Rebelle</item>
+    </string-array>
+
+    <string-array name="quiz_answers_14">
+        <item>Tom Cruise</item>
+        <item>Brad Pitt</item>
+        <item>Jason Statham</item>
+        <item>Keanu Reeves</item>
+    </string-array>
+
+    <string-array name="quiz_answers_15">
+        <item>Asgard</item>
+        <item>Wakanda</item>
+        <item>Atlantis</item>
+        <item>Sokovie</item>
+    </string-array>
+
+    <string-array name="quiz_answers_16">
+        <item>Russell Crowe</item>
+        <item>Mel Gibson</item>
+        <item>Brad Pitt</item>
+        <item>Christian Bale</item>
+    </string-array>
+
+    <string-array name="quiz_answers_17">
+        <item>Christopher Nolan</item>
+        <item>Ridley Scott</item>
+        <item>Denis Villeneuve</item>
+        <item>James Cameron</item>
+    </string-array>
+
+    <string-array name="quiz_answers_18">
+        <item>Le Joker</item>
+        <item>Pennywise</item>
+        <item>Chucky</item>
+        <item>Freddy Krueger</item>
+    </string-array>
+
+    <string-array name="quiz_answers_19">
+        <item>Cars</item>
+        <item>Monstres et Cie</item>
+        <item>Les Indestructibles</item>
+        <item>Toy Story</item>
+    </string-array>
+
+    <string-array name="quiz_answers_20">
+        <item>Joaquin Phoenix</item>
+        <item>Jared Leto</item>
+        <item>Heath Ledger</item>
+        <item>Jack Nicholson</item>
+    </string-array>
+
+    <string-array name="quiz_answers_21">
+        <item>Peter Parker</item>
+        <item>Bruce Banner</item>
+        <item>Steve Rogers</item>
+        <item>Wade Wilson</item>
+    </string-array>
+
+    <string-array name="quiz_answers_22">
+        <item>David Fincher</item>
+        <item>Quentin Tarantino</item>
+        <item>Martin Scorsese</item>
+        <item>Steven Spielberg</item>
+    </string-array>
+
+    <string-array name="quiz_answers_23">
+        <item>Dory</item>
+        <item>Bruce</item>
+        <item>Nemo</item>
+        <item>Gill</item>
+    </string-array>
+
+    <string-array name="quiz_answers_24">
+        <item>Ryan Reynolds</item>
+        <item>Chris Evans</item>
+        <item>Tom Hardy</item>
+        <item>Hugh Jackman</item>
+    </string-array>
+
+    <string-array name="quiz_answers_25">
+        <item>Une épée</item>
+        <item>Un anneau</item>
+        <item>Un sceptre</item>
+        <item>Une couronne</item>
+    </string-array>
+
+    <string-array name="quiz_answers_26">
+        <item>Christopher Nolan</item>
+        <item>James Cameron</item>
+        <item>Denis Villeneuve</item>
+        <item>Ridley Scott</item>
+    </string-array>
+
+    <string-array name="quiz_answers_27">
+        <item>Un tigre</item>
+        <item>Un ours polaire</item>
+        <item>Un panda</item>
+        <item>Un singe</item>
+    </string-array>
+
+    <string-array name="quiz_answers_28">
+        <item>James Bond</item>
+        <item>Fast and Furious</item>
+        <item>Jason Bourne</item>
+        <item>Mission Impossible</item>
+    </string-array>
+
+    <string-array name="quiz_answers_29">
+        <item>Tom Cruise</item>
+        <item>Tom Hanks</item>
+        <item>Brad Pitt</item>
+        <item>Leonardo DiCaprio</item>
+    </string-array>
+
+    <string-array name="quiz_answers_30">
+        <item>WALL-E</item>
+        <item>EVE</item>
+        <item>R2-D2</item>
+        <item>Baymax</item>
+    </string-array>
+
+    <array name="quiz_answers">
+        <item>@array/quiz_answers_1</item>
+        <item>@array/quiz_answers_2</item>
+        <item>@array/quiz_answers_3</item>
+        <item>@array/quiz_answers_4</item>
+        <item>@array/quiz_answers_5</item>
+        <item>@array/quiz_answers_6</item>
+        <item>@array/quiz_answers_7</item>
+        <item>@array/quiz_answers_8</item>
+        <item>@array/quiz_answers_9</item>
+        <item>@array/quiz_answers_10</item>
+        <item>@array/quiz_answers_11</item>
+        <item>@array/quiz_answers_12</item>
+        <item>@array/quiz_answers_13</item>
+        <item>@array/quiz_answers_14</item>
+        <item>@array/quiz_answers_15</item>
+        <item>@array/quiz_answers_16</item>
+        <item>@array/quiz_answers_17</item>
+        <item>@array/quiz_answers_18</item>
+        <item>@array/quiz_answers_19</item>
+        <item>@array/quiz_answers_20</item>
+        <item>@array/quiz_answers_21</item>
+        <item>@array/quiz_answers_22</item>
+        <item>@array/quiz_answers_23</item>
+        <item>@array/quiz_answers_24</item>
+        <item>@array/quiz_answers_25</item>
+        <item>@array/quiz_answers_26</item>
+        <item>@array/quiz_answers_27</item>
+        <item>@array/quiz_answers_28</item>
+        <item>@array/quiz_answers_29</item>
+        <item>@array/quiz_answers_30</item>
+    </array>
+
+    <integer-array name="quiz_correct_answers">
+        <item>1</item>
+        <item>2</item>
+        <item>0</item>
+        <item>3</item>
+        <item>1</item>
+        <item>2</item>
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>1</item>
+        <item>3</item>
+        <item>2</item>
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>3</item>
+        <item>1</item>
+        <item>0</item>
+    </integer-array>
+
+</resources>

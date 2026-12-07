@@ -25,15 +25,25 @@ public class Quiz {
         return indexCourant >= questions.size();
     }
 
-    public void repondre(int indexChoisi) {
-        if (indexCourant >= questions.size()) {
-            return;
+    public boolean repondre(int indexChoisi) {
+
+        if (estTermine()) {
+            throw new IllegalStateException("Quiz terminé");
         }
+
         if (indexChoisi < 0 || indexChoisi > 3) {
-            throw new IllegalArgumentException("L'index doit être compris entre 0 et 3");
+            throw new IllegalArgumentException("Index invalide");
         }
-        if (questions.get(indexCourant).estCorrecte(indexChoisi)) score += 1;
-        indexCourant += 1;
+
+        boolean correcte = questions.get(indexCourant).estCorrecte(indexChoisi);
+
+        if (correcte) {
+            score++;
+        }
+
+        indexCourant++;
+
+        return correcte;
     }
 
     public List<Question> getQuestions() {
