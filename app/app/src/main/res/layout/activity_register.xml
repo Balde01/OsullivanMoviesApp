@@ -95,16 +95,30 @@
                 android:labelFor="@id/editPassword"
                 android:text="@string/password_hint" />
 
-            <EditText
-                android:id="@+id/editPassword"
-                style="@style/AppEditText"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/registerPasswordInputLayout"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:autofillHints="newPassword"
-                android:hint="@string/password_placeholder"
-                android:imeOptions="actionNext"
-                android:inputType="textPassword"
-                android:singleLine="true" />
+                android:layout_height="wrap_content"
+                app:boxBackgroundMode="none"
+                app:hintEnabled="false"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_edittext"
+                    android:hint="Mot de passe"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
 
@@ -167,16 +181,30 @@
                 android:labelFor="@id/editConfirmPassword"
                 android:text="@string/confirm_password" />
 
-            <EditText
-                android:id="@+id/editConfirmPassword"
-                style="@style/AppEditText"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/confirmPasswordInputLayout"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:autofillHints="newPassword"
-                android:hint="@string/confirm_password_hint"
-                android:imeOptions="actionDone"
-                android:inputType="textPassword"
-                android:singleLine="true" />
+                android:layout_height="wrap_content"
+                app:boxBackgroundMode="none"
+                app:hintEnabled="false"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/accent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_edittext"
+                    android:hint="Confirmer le mot de passe"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="16dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
 

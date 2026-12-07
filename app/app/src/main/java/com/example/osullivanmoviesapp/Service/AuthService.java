@@ -27,7 +27,7 @@ public class AuthService {
         Utilisateur estExistantUtilisateur =
                 utilisateurRepository.rechercherParNomUtilisateur(nomUtilisateur);
         if (estExistantUtilisateur != null)
-            throw new IllegalStateException("Nom d'utilisateur existant");
+            throw new AuthenticationException("Nom d'utilisateur existant");
         String motDePasseHash = BcryptPasswordHasher.hash(motDePasse);
         Utilisateur utilisateur = new Utilisateur(nomUtilisateur, motDePasseHash);
 

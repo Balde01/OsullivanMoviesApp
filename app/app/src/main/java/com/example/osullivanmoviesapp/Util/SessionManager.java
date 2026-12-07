@@ -18,6 +18,14 @@ public class SessionManager {
         return preferences.getString("username", null);
     }
 
+    public void saveLastUsername(String username) {
+        preferences.edit().putString("last_username", username).apply();
+    }
+
+    public String getLastUsername() {
+        return preferences.getString("last_username", "");
+    }
+
     public void logout() {
         preferences.edit().clear().apply();
     }

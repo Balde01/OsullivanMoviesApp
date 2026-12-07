@@ -15,6 +15,7 @@ import com.example.osullivanmoviesapp.R;
 import com.example.osullivanmoviesapp.Service.AuthService;
 import com.example.osullivanmoviesapp.Util.AuthenticationException;
 import com.example.osullivanmoviesapp.Util.DefaultCredentialPolicy;
+import com.example.osullivanmoviesapp.Util.SessionManager;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -236,6 +237,9 @@ public class RegisterActivity extends AppCompatActivity {
                     try {
 
                         long result = authService.inscrire(username, password);
+                        SessionManager session = new SessionManager(this);
+                        session.logout();
+                        session.saveLastUsername(username);
 
                         runOnUiThread(
                                 () -> {
