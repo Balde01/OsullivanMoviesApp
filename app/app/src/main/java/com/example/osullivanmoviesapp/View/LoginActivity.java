@@ -8,11 +8,14 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
 import com.example.osullivanmoviesapp.Database.UtilisateurRepository;
 import com.example.osullivanmoviesapp.R;
 import com.example.osullivanmoviesapp.Service.AuthService;
 import com.example.osullivanmoviesapp.Util.AuthenticationException;
+import com.example.osullivanmoviesapp.Util.InterstitialAdManager;
 import com.example.osullivanmoviesapp.Util.SessionManager;
+import com.example.osullivanmoviesapp.Util.SplashAnimator;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -27,12 +30,20 @@ public class LoginActivity extends AppCompatActivity {
     private TextView loginErrorTextView;
     private LinearLayout loginErrorContainer;
 
+    private SessionManager sessionManager;
+    private InterstitialAdManager adManager;
+
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen.installSplashScreen(this);
+
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_login);
+
+        sessionManager = new SessionManager(this);
 
         utilisateurRepository = new UtilisateurRepository(this);
         authService = new AuthService(utilisateurRepository);
@@ -42,7 +53,21 @@ public class LoginActivity extends AppCompatActivity {
         passwordEditText = findViewById(R.id.editPassword);
         loginErrorContainer = findViewById(R.id.loginErrorContainer);
         loginErrorTextView = findViewById(R.id.loginErrorTextView);
+        adManager = new InterstitialAdManager(this);
 
+        adManager.initialiser();
+
+        if (savedInstanceState == null && isTaskRoot()) {
+            SplashAnimator.jouer(this);
+        }
+
+        String lastUsername = sessionManager.getLastUsername();
+
+        usernameEditText.setText(lastUsername);
+
+        if (!lastUsername.isEmpty()) {
+            passwordEditText.requestFocus();
+        }
         btnRegister.setOnClickListener(
                 new View.OnClickListener() {
                     @Override
@@ -74,15 +99,11 @@ public class LoginActivity extends AppCompatActivity {
                                     String result = authService.connecter(username, password);
                                     runOnUiThread(
                                             () -> {
-                                                Intent intent =
-                                                        new Intent(
-                                                                LoginActivity.this,
-                                                                MainActivity.class);
                                                 if (isFinishing() || isDestroyed()) return;
-                                                SessionManager session = new SessionManager(this);
-                                                session.saveUsername(result);
-                                                startActivity(intent);
-                                                finish();
+                                                sessionManager.saveUsername(result);
+                                                sessionManager.saveLastUsername(username);
+
+                                                adManager.afficherPublicite(this::ouvrirMenu);
                                             });
                                 } catch (AuthenticationException e) {
 
@@ -110,9 +131,36 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+
+        SessionManager session = new SessionManager(this);
+
+        String lastUsername = session.getLastUsername();
+
+        if (!lastUsername.isEmpty()) {
+            usernameEditText.setText(lastUsername);
+            passwordEditText.requestFocus();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         executorService.shutdown();
+    }
+
+    private void ouvrirMenu() {
+
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+
+        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+
+        startActivity(intent);
+
+        finish();
     }
 
     private void showError(String message) {

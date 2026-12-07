@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splashIntro"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary"
+    android:clickable="true"
+    android:focusableInTouchMode="true">
+
+    <View
+        android:id="@+id/splashHalo"
+        android:layout_width="240dp"
+        android:layout_height="240dp"
+        android:alpha="0"
+        android:background="@drawable/bg_splash_halo"
+        app:layout_constraintTop_toTopOf="@id/splashLogo"
+        app:layout_constraintBottom_toBottomOf="@id/splashLogo"
+        app:layout_constraintStart_toStartOf="@id/splashLogo"
+        app:layout_constraintEnd_toEndOf="@id/splashLogo" />
+
+    <View
+        android:id="@+id/splashRing"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:alpha="0"
+        android:background="@drawable/bg_splash_ring"
+        app:layout_constraintTop_toTopOf="@id/splashLogo"
+        app:layout_constraintBottom_toBottomOf="@id/splashLogo"
+        app:layout_constraintStart_toStartOf="@id/splashLogo"
+        app:layout_constraintEnd_toEndOf="@id/splashLogo" />
+
+    <ImageView
+        android:id="@+id/splashLogo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:alpha="0"
+        android:src="@drawable/logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/app_name"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/splashTitle"
+        style="@style/AppTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="24dp"
+        android:alpha="0"
+        android:text="@string/app_name"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:letterSpacing="0.06"
+        app:layout_constraintTop_toBottomOf="@id/splashLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/splashSubtitle"
+        style="@style/AppText.Secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:alpha="0"
+        android:gravity="center"
+        android:text="@string/splash_tagline"
+        android:textColor="@color/accent"
+        android:textSize="10sp"
+        android:letterSpacing="0.2"
+        app:layout_constraintTop_toBottomOf="@id/splashTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
