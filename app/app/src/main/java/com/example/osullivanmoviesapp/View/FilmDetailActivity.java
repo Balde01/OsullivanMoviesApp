@@ -2,6 +2,7 @@ package com.example.osullivanmoviesapp.View;
 
 import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +12,7 @@ import com.example.osullivanmoviesapp.Api.RetrofitClient;
 import com.example.osullivanmoviesapp.Model.FilmDetail;
 import com.example.osullivanmoviesapp.Model.Genre;
 import com.example.osullivanmoviesapp.R;
+import com.example.osullivanmoviesapp.Util.ProfileHeader;
 import java.util.Locale;
 import java.util.stream.Collectors;
 import retrofit2.Call;
@@ -35,12 +37,15 @@ public class FilmDetailActivity extends AppCompatActivity {
 
     private Call<FilmDetail> detailCall;
 
+    private RatingBar ratingFilmDetail;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_film_detail);
+        ProfileHeader.bind(this);
 
         initialiserComposants();
 
@@ -75,6 +80,8 @@ public class FilmDetailActivity extends AppCompatActivity {
         tvDetailInfo = findViewById(R.id.tvDetailInfo);
 
         tvDetailSynopsis = findViewById(R.id.tvDetailSynopsis);
+
+        ratingFilmDetail = findViewById(R.id.ratingFilmDetail);
     }
 
     private void getFilmDetails(int filmId) {
@@ -119,7 +126,9 @@ public class FilmDetailActivity extends AppCompatActivity {
 
         tvDetailTitle.setText(film.titre());
 
-        tvDetailRating.setText(String.format(Locale.getDefault(), "★ %.1f / 10", film.note()));
+        ratingFilmDetail.setRating(film.note());
+
+        tvDetailRating.setText(String.format(Locale.getDefault(), "%.1f / 10", film.note()));
 
         String synopsis = film.synopsis();
 

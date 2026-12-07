@@ -23,6 +23,11 @@ public class FilmAdapter extends RecyclerView.Adapter<FilmAdapter.FilmViewHolder
 
     private int selectedFilmId = -1;
 
+    private static final int TYPE_GRID = 0;
+    private static final int TYPE_CAROUSEL = 1;
+
+    private boolean carouselMode = false;
+
     public interface OnFilmClickListener {
 
         void onFilmClick(Film film);
@@ -39,7 +44,7 @@ public class FilmAdapter extends RecyclerView.Adapter<FilmAdapter.FilmViewHolder
 
         this.films.addAll(films);
 
-        selectedFilmId = films.isEmpty() ? -1 : films.get(0).id();
+        selectedFilmId = -1;
 
         notifyDataSetChanged();
     }
@@ -48,8 +53,9 @@ public class FilmAdapter extends RecyclerView.Adapter<FilmAdapter.FilmViewHolder
     @Override
     public FilmViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
-        View view =
-                LayoutInflater.from(parent.getContext()).inflate(R.layout.item_film, parent, false);
+        int layout = viewType == TYPE_CAROUSEL ? R.layout.item_film_carousel : R.layout.item_film;
+
+        View view = LayoutInflater.from(parent.getContext()).inflate(layout, parent, false);
 
         return new FilmViewHolder(view);
     }
@@ -74,26 +80,22 @@ public class FilmAdapter extends RecyclerView.Adapter<FilmAdapter.FilmViewHolder
 
         boolean isSelected = selectedFilmId == film.id();
 
-        holder.btnFilmDetails.setVisibility(isSelected ? View.VISIBLE : View.GONE);
+        /*holder.btnFilmDetails.setVisibility(
+                carouselMode
+                        ? View.VISIBLE
+                        : View.GONE
+        );*/
 
         holder.itemView.setOnClickListener(
                 v -> {
-                    if (selectedFilmId == film.id()) {
+                    listener.onFilmClick(film);
 
-                        selectedFilmId = -1;
-
-                    } else {
-
-                        selectedFilmId = film.id();
-                    }
+                    selectedFilmId = selectedFilmId == film.id() ? -1 : film.id();
 
                     notifyDataSetChanged();
                 });
 
-        holder.btnFilmDetails.setOnClickListener(
-                v -> {
-                    listener.onFilmClick(film);
-                });
+        holder.btnFilmDetails.setOnClickListener(v -> listener.onFilmClick(film));
     }
 
     @Override
@@ -124,5 +126,22 @@ public class FilmAdapter extends RecyclerView.Adapter<FilmAdapter.FilmViewHolder
 
             btnFilmDetails = itemView.findViewById(R.id.btnFilmDetails);
         }
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+
+        return carouselMode ? TYPE_CAROUSEL : TYPE_GRID;
+    }
+
+    public void setCarouselMode(boolean carouselMode) {
+
+        if (this.carouselMode == carouselMode) {
+            return;
+        }
+
+        this.carouselMode = carouselMode;
+
+        notifyDataSetChanged();
     }
 }

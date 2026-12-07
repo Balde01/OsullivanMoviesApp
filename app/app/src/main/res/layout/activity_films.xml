@@ -14,6 +14,7 @@
     android:background="@color/primary"
 
     tools:context=".View.FilmsActivity">
+
     <com.google.android.material.button.MaterialButton
 
         android:id="@+id/btnBack"
@@ -36,15 +37,16 @@
 
         app:icon="@drawable/ic_arrow_back"
 
-        app:iconTint="@color/text_primary"
+        app:iconPadding="6dp"
 
         app:iconSize="22dp"
 
-        app:iconPadding="6dp"
+        app:iconTint="@color/text_primary"
 
         app:layout_constraintStart_toStartOf="parent"
 
         app:layout_constraintTop_toTopOf="parent" />
+
     <include
 
         android:id="@+id/profileHeader"
@@ -57,13 +59,14 @@
 
         android:layout_marginEnd="8dp"
 
-        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
 
         app:layout_constraintEnd_toEndOf="parent"
 
-        app:layout_constraintTop_toTopOf="@id/btnBack"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
 
-        app:layout_constraintBottom_toBottomOf="@id/btnBack" />
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
+
     <androidx.constraintlayout.widget.Barrier
 
         android:id="@+id/headerBarrier"
@@ -75,29 +78,20 @@
         app:barrierDirection="bottom"
 
         app:constraint_referenced_ids="btnBack,profileHeader" />
+
     <TextView
-
         android:id="@+id/tvFilmsTitle"
-
         style="@style/AppTitle"
-
         android:layout_width="0dp"
-
         android:layout_height="wrap_content"
-
-        android:layout_marginHorizontal="20dp"
-
-        android:layout_marginTop="6dp"
-
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="4dp"
         android:text="@string/films_title"
-
-        android:textSize="24sp"
-
+        android:textSize="22sp"
         app:layout_constraintTop_toBottomOf="@id/headerBarrier"
-
         app:layout_constraintStart_toStartOf="parent"
-
         app:layout_constraintEnd_toEndOf="parent" />
+
     <TextView
 
         android:id="@+id/tvFilmsSubtitle"
@@ -116,96 +110,136 @@
 
         android:textSize="13sp"
 
-        app:layout_constraintTop_toBottomOf="@id/tvFilmsTitle"
-
-        app:layout_constraintStart_toStartOf="parent"
-
-        app:layout_constraintEnd_toEndOf="parent" />
-    <Spinner
-
-        android:id="@+id/categoriesSpinner"
-
-        android:layout_width="0dp"
-
-        android:layout_height="48dp"
-
-        android:layout_marginHorizontal="20dp"
-
-        android:layout_marginTop="12dp"
-
-        android:background="@drawable/bg_spinner"
-
-        android:popupBackground="@color/secondary"
-
-        android:paddingStart="12dp"
-
-        android:paddingEnd="40dp"
-
-        android:spinnerMode="dropdown"
-
-        app:layout_constraintTop_toBottomOf="@id/tvFilmsSubtitle"
-
-        app:layout_constraintStart_toStartOf="parent"
-
-        app:layout_constraintEnd_toEndOf="parent" />
-    <ImageView
-
-        android:id="@+id/imgSpinnerArrow"
-
-        android:layout_width="24dp"
-
-        android:layout_height="24dp"
-
-        android:layout_marginEnd="12dp"
-
-        android:src="@drawable/ic_expand_more"
-
-        android:contentDescription="@null"
-
-        android:importantForAccessibility="no"
-
-        android:clickable="false"
-
-        android:focusable="false"
-
-        app:layout_constraintEnd_toEndOf="@id/categoriesSpinner"
-
-        app:layout_constraintTop_toTopOf="@id/categoriesSpinner"
-
-        app:layout_constraintBottom_toBottomOf="@id/categoriesSpinner"
-
-        app:tint="@color/accent" />
-    <androidx.recyclerview.widget.RecyclerView
-
-        android:id="@+id/recyclerFilms"
-
-        android:layout_width="0dp"
-
-        android:layout_height="0dp"
-
-        android:layout_marginHorizontal="20dp"
-
-        android:layout_marginTop="8dp"
-
-        android:layout_marginBottom="4dp"
-
-        android:clipToPadding="false"
-
-        android:paddingBottom="4dp"
-
-        android:scrollbars="vertical"
-
-        app:layout_constraintTop_toBottomOf="@id/categoriesSpinner"
-
-        app:layout_constraintBottom_toTopOf="@id/btnNextPage"
-
-        app:layout_constraintStart_toStartOf="parent"
+        android:visibility="gone"
 
         app:layout_constraintEnd_toEndOf="parent"
 
-        tools:itemCount="4"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFilmsTitle" />
 
+    <Spinner
+        android:id="@+id/categoriesSpinner"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_spinner"
+        android:popupBackground="@color/secondary"
+        android:paddingStart="12dp"
+        android:paddingEnd="40dp"
+        android:spinnerMode="dropdown"
+        app:layout_constraintTop_toBottomOf="@id/tvFilmsTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgSpinnerArrow"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="12dp"
+        android:src="@drawable/ic_expand_more"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:clickable="false"
+        android:focusable="false"
+        app:tint="@color/accent"
+        app:layout_constraintEnd_toEndOf="@id/categoriesSpinner"
+        app:layout_constraintTop_toTopOf="@id/categoriesSpinner"
+        app:layout_constraintBottom_toBottomOf="@id/categoriesSpinner" />
+
+    <TextView
+        android:id="@+id/tvDisplayMode"
+        style="@style/AppText.Secondary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="@string/display_mode"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/displayModeGroup"
+        app:layout_constraintBottom_toBottomOf="@id/displayModeGroup" />
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/displayModeGroup"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="4dp"
+        app:singleSelection="true"
+        app:selectionRequired="true"
+        app:checkedButton="@id/btnModeCarousel"
+        app:layout_constraintTop_toBottomOf="@id/categoriesSpinner"
+        app:layout_constraintStart_toEndOf="@id/tvDisplayMode"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModeGrid"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:minWidth="0dp"
+            android:paddingHorizontal="4dp"
+            android:text="@string/mode_grid"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textColor="@color/display_mode_text"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            app:backgroundTint="@color/display_mode_background"
+            app:strokeColor="@color/accent"
+            app:strokeWidth="1dp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_grid"
+            app:iconTint="@color/display_mode_text"
+            app:iconGravity="textStart"
+            app:iconSize="16dp"
+            app:iconPadding="4dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnModeCarousel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1.3"
+            android:minWidth="0dp"
+            android:paddingHorizontal="4dp"
+            android:text="@string/mode_carousel"
+            android:textAllCaps="false"
+            android:textSize="12sp"
+            android:textColor="@color/display_mode_text"
+            android:insetTop="4dp"
+            android:insetBottom="4dp"
+            app:backgroundTint="@color/display_mode_background"
+            app:strokeColor="@color/accent"
+            app:strokeWidth="1dp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_carousel"
+            app:iconTint="@color/display_mode_text"
+            app:iconGravity="textStart"
+            app:iconSize="16dp"
+            app:iconPadding="4dp" />
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerFilms"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:clipToPadding="false"
+        android:paddingBottom="0dp"
+        android:scrollbars="vertical"
+        app:layout_constraintBottom_toTopOf="@id/btnNextPage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/displayModeGroup"
+        tools:itemCount="4"
         tools:listitem="@layout/item_film" />
+
     <ProgressBar
 
         android:id="@+id/progressFilms"
@@ -218,13 +252,14 @@
 
         android:visibility="gone"
 
-        app:layout_constraintTop_toTopOf="@id/recyclerFilms"
-
         app:layout_constraintBottom_toBottomOf="@id/recyclerFilms"
+
+        app:layout_constraintEnd_toEndOf="@id/recyclerFilms"
 
         app:layout_constraintStart_toStartOf="@id/recyclerFilms"
 
-        app:layout_constraintEnd_toEndOf="@id/recyclerFilms" />
+        app:layout_constraintTop_toTopOf="@id/recyclerFilms" />
+
     <TextView
 
         android:id="@+id/tvEmptyState"
@@ -243,13 +278,14 @@
 
         android:visibility="gone"
 
-        app:layout_constraintTop_toTopOf="@id/recyclerFilms"
-
         app:layout_constraintBottom_toBottomOf="@id/recyclerFilms"
+
+        app:layout_constraintEnd_toEndOf="@id/recyclerFilms"
 
         app:layout_constraintStart_toStartOf="@id/recyclerFilms"
 
-        app:layout_constraintEnd_toEndOf="@id/recyclerFilms" />
+        app:layout_constraintTop_toTopOf="@id/recyclerFilms" />
+
     <ImageButton
 
         android:id="@+id/btnPreviousPage"
@@ -270,11 +306,12 @@
 
         android:src="@drawable/ic_arrow_back"
 
-        app:layout_constraintEnd_toStartOf="@id/tvPageIndicator"
-
         app:layout_constraintBottom_toBottomOf="parent"
 
-        app:tint="@color/text_secondary" />
+        app:layout_constraintEnd_toStartOf="@id/tvPageIndicator"
+
+        app:tint="@color/button_background" />
+
     <TextView
 
         android:id="@+id/tvPageIndicator"
@@ -291,13 +328,14 @@
 
         android:textSize="14sp"
 
-        app:layout_constraintTop_toTopOf="@id/btnNextPage"
-
         app:layout_constraintBottom_toBottomOf="@id/btnNextPage"
+
+        app:layout_constraintEnd_toEndOf="parent"
 
         app:layout_constraintStart_toStartOf="parent"
 
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="@id/btnNextPage" />
+
     <ImageButton
 
         android:id="@+id/btnNextPage"
@@ -316,9 +354,9 @@
 
         android:src="@drawable/ic_arrow_forward"
 
-        app:layout_constraintStart_toEndOf="@id/tvPageIndicator"
-
         app:layout_constraintBottom_toBottomOf="parent"
+
+        app:layout_constraintStart_toEndOf="@id/tvPageIndicator"
 
         app:tint="@color/accent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

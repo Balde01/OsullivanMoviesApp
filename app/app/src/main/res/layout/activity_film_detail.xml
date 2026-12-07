@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primary"
+    android:focusableInTouchMode="true"
     tools:context=".View.FilmDetailActivity">
 
     <com.google.android.material.button.MaterialButton
@@ -13,9 +14,9 @@
         style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:text="@string/back_to_films"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:text="@string/back_to_menu"
         android:textAllCaps="false"
         android:textColor="@color/text_primary"
         app:icon="@drawable/ic_arrow_back"
@@ -25,134 +26,130 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <ScrollView
+    <include
+        android:id="@+id/profileHeader"
+        layout="@layout/layout_user_profile"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/headerBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="btnBack,profileHeader" />
+
+    <ImageView
+        android:id="@+id/imgFilmDetail"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
-        android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/film_poster"
+        app:layout_constraintTop_toBottomOf="@id/headerBarrier"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:src="@drawable/logo" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/detailGuideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.45" />
+
+    <ScrollView
+        android:id="@+id/scrollFilmDetails"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_detail_gradient"
+        android:scrollbars="none"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintVertical_bias="1"
+        app:layout_constraintTop_toTopOf="@id/detailGuideline"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="32dp">
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardPoster"
-                android:layout_width="190dp"
-                android:layout_height="285dp"
-                app:cardBackgroundColor="@color/secondary"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <ImageView
-                    android:id="@+id/imgFilmDetail"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:contentDescription="@string/film_poster"
-                    tools:src="@drawable/logo" />
-
-            </com.google.android.material.card.MaterialCardView>
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp">
 
             <TextView
                 android:id="@+id/tvDetailTitle"
-                style="@style/AppTitle"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
-                app:layout_constraintTop_toBottomOf="@id/cardPoster"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:text="The Wild Robot" />
+                android:fontFamily="@font/montserrat_semibold"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp"
+                android:shadowColor="#CC000000"
+                android:shadowRadius="4"
+                tools:text="Deadpool &amp; Wolverine" />
+
+            <RatingBar
+                android:id="@+id/ratingFilmDetail"
+                style="?android:attr/ratingBarStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:numStars="10"
+                android:stepSize="0.5"
+                android:rating="0"
+                android:isIndicator="true"
+                android:progressTint="@color/gold"
+                android:secondaryProgressTint="@color/gold"
+                android:progressBackgroundTint="@color/text_secondary"
+                tools:rating="7.5" />
 
             <TextView
                 android:id="@+id/tvDetailRating"
-                style="@style/AppText"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
+                android:layout_marginTop="4dp"
                 android:textColor="@color/gold"
-                android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintTop_toBottomOf="@id/tvDetailTitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:text="★ 8.3 / 10" />
-
-            <TextView
-                android:id="@+id/tvDetailGenres"
-                style="@style/AppText.Secondary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center"
-                app:layout_constraintTop_toBottomOf="@id/tvDetailRating"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:text="Animation • Famille • Science-fiction" />
+                android:textSize="14sp"
+                tools:text="7.5 / 10" />
 
             <TextView
                 android:id="@+id/tvDetailInfo"
                 style="@style/AppText.Secondary"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center"
-                app:layout_constraintTop_toBottomOf="@id/tvDetailGenres"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:text="2024 • 1 h 42 min" />
-
-            <View
-                android:id="@+id/dividerDetail"
-                android:layout_width="0dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="24dp"
-                android:background="#34465C"
-                app:layout_constraintTop_toBottomOf="@id/tvDetailInfo"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                android:layout_marginTop="8dp"
+                android:textSize="13sp"
+                tools:text="2024 • 2 h 8 min" />
 
             <TextView
-                android:id="@+id/tvSynopsisTitle"
-                style="@style/AppText"
-                android:layout_width="0dp"
+                android:id="@+id/tvDetailGenres"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:fontFamily="@font/montserrat_semibold"
-                android:text="@string/synopsis_title"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                app:layout_constraintTop_toBottomOf="@id/dividerDetail"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                android:layout_marginTop="6dp"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                tools:text="Action • Comédie • Science-fiction" />
 
             <TextView
                 android:id="@+id/tvDetailSynopsis"
-                style="@style/AppText.Secondary"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:lineSpacingExtra="4dp"
-                android:textSize="15sp"
-                app:layout_constraintTop_toBottomOf="@id/tvSynopsisTitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                tools:text="Après un naufrage, un robot nommé Roz se retrouve sur une île sauvage où il doit apprendre à vivre parmi les animaux." />
+                android:fontFamily="@font/roboto_regular"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                tools:text="Le synopsis du film sera affiché ici." />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
 
     </ScrollView>
 
