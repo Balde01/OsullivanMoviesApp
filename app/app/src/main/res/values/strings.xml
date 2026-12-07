@@ -11,6 +11,17 @@
     <string name="login_error_credentials">Nom d\'utilisateur ou mot de passe incorrect.</string>
     <string name="login_error_technical">Une erreur est survenue. Veuillez réessayer.</string>
 
+    <string name="splash_tagline">L\'EXPÉRIENCE CINÉMA</string>
+
+    <!-- ADMOB -->
+    <string name="admob_app_id" translatable="false">
+    ca-app-pub-3940256099942544~3347511713
+    </string>
+
+    <string name="admob_interstitial_id" translatable="false">
+    ca-app-pub-3940256099942544/1033173712
+    </string>
+
 
     <!--FILMS ACTIVITY-->
     <string name="films_title">Films populaires</string>
@@ -25,6 +36,13 @@
     <string name="film_poster">Affiche du film</string>
     <string name="synopsis_title">Synopsis</string>
 
+    <string name="display_grid">Afficher en grille</string>
+    <string name="display_carousel">Afficher en carrousel</string>
+
+    <string name="display_mode">Affichage</string>
+    <string name="mode_grid">Grille</string>
+    <string name="mode_carousel">Carrousel</string>
+
     <!--    QUIZ-->
     <string name="quiz_title">Quiz cinéma</string>
     <string name="quiz_description">Testez vos connaissances sur les films.</string>
@@ -37,18 +55,23 @@
     <!--     CONTACT-->
     <string name="back_to_menu">Retour au menu</string>
     <string name="contact_title">Contact</string>
-    <string name="contact_description">Une question ? Contactez le développeur de l\'application.</string>
-    <string name="developer_name_placeholder">Nom du développeur</string>
-    <string name="developer_role">Développeur Android</string>
-    <string name="phone_label">Téléphone</string>
-    <string name="developer_phone_placeholder">Numéro du développeur</string>
-    <string name="address_label">Localisation</string>
-    <string name="developer_address_placeholder">Adresse du développeur</string>
-    <string name="call_developer">Appeler</string>
-    <string name="send_message">Envoyer un message</string>
-    <string name="view_location">Voir sur la carte</string>
-    <string name="gps_label">Localisation GPS</string>
-    <string name="developer_gps_placeholder">Coordonnées du développeur</string>
+    <string name="contact_screen_title">Contacter le développeur</string>
+    <string name="contact_dev_name">Abdourahamane Baldé</string>
+    <string name="contact_dev_role">Développeur de l\'application</string>
+
+    <string name="contact_location_title">Localisation</string>
+    <string name="contact_location_address">600, rue Saint-Jean, Québec, QC, Canada</string>
+
+    <string name="contact_action_call">Appeler</string>
+    <string name="contact_action_sms">Envoyer un message</string>
+    <string name="contact_action_map">Ouvrir dans Google Maps</string>
+
+    <string name="contact_phone_number" translatable="false">+15555215554</string>
+
+    <string name="contact_sms_body">Bonjour, je vous contacte à propos de OsullivanMoviesApp.</string>
+
+    <string name="contact_no_application">Aucune application compatible disponible.</string>
+    <string name="contact_no_phone">Numéro de téléphone non configuré.</string>
     <!--     REGISTER-->
     <string name="back_to_login">Retour à la connexion</string>
     <string name="register_title">Créer un compte</string>
@@ -86,6 +109,21 @@
     <string name="quiz_result_message">Quiz terminé !</string>
     <string name="quiz_result_advice">Merci d\'avoir participé. Tu peux rejouer pour améliorer ton score.</string>
     <string name="replay_quiz">Rejouer au quiz</string>
+
+    <string name="quiz_progress_format">Question %1$d sur %2$d</string>
+    <string name="quiz_percentage_format">%1$d %%</string>
+    <string name="quiz_score_format">%1$d / %2$d</string>
+
+    <string name="quiz_excellent">Excellent !</string>
+    <string name="quiz_good">Bien joué !</string>
+    <string name="quiz_bad">Continue à t\'entraîner !</string>
+
+    <string name="quiz_excellent_advice">Tu connais très bien le cinéma.</string>
+    <string name="quiz_good_advice">Encore quelques efforts pour atteindre le score parfait.</string>
+    <string name="quiz_bad_advice">Découvre davantage de films et réessaie.</string>
+    <string name="quiz_validate_answer">Valider la réponse</string>
+    <string name="quiz_correct_message">Bonne réponse ! +1 point</string>
+    <string name="quiz_incorrect_message">Mauvaise réponse !</string>
 
 
 

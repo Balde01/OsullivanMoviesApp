@@ -7,6 +7,11 @@ localProperties.load(
         rootProject.file("local.properties").newDataInputStream()
 )
 
+def mapsProperties = new Properties()
+mapsProperties.load(
+        rootProject.file('local.properties').newDataInputStream()
+)
+
 android {
     namespace 'com.example.osullivanmoviesapp'
     compileSdk 34
@@ -22,6 +27,9 @@ android {
 
         buildConfigField "String", "TMDB_TOKEN",
                     "\"${localProperties.getProperty('TMDB_TOKEN')}\""
+
+        manifestPlaceholders["MAPS_API_KEY"] =
+                mapsProperties.getProperty("MAPS_API_KEY", "")
     }
 
     buildFeatures {
@@ -50,6 +58,9 @@ dependencies {
     implementation 'com.google.android.material:material:1.12.0'
     implementation "org.mindrot:jbcrypt:0.4"
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
