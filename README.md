@@ -23,11 +23,11 @@ Les animations ci-dessous sont issues de l'application exécutée sur un émulat
 
 <table>
   <tr>
-    <td align="center" width="50%"><strong>Connexion</strong><br/><sub>Écran de lancement et accès au menu</sub></td>
+    <td align="center" width="50%"><strong>Authentification</strong><br/><sub>Connexion, inscription et validation des identifiants</sub></td>
     <td align="center" width="50%"><strong>Catalogue de films</strong><br/><sub>Carrousel, grille, genres et fiches détaillées</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/demo/authentication.gif" alt="Animation de démarrage et connexion" width="240" /></td>
+    <td align="center"><img src="docs/demo/authentication.gif" alt="Démarrage, connexion et inscription avec validation des identifiants" width="240" /></td>
     <td align="center"><img src="docs/demo/movie-catalog.gif" alt="Navigation dans le catalogue et consultation d'un film" width="240" /></td>
   </tr>
   <tr>
